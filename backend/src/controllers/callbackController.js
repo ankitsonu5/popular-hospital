@@ -3,6 +3,7 @@ import {
   sendCallbackEmail,
   sendCustomNotificationEmail,
 } from "../services/emailService.js";
+import { pushLeadToTeleCRM } from "../services/telecrmService.js";
 
 // POST /api/callback-requests — public
 export const createCallbackRequest = async (req, res) => {
@@ -33,6 +34,15 @@ export const createCallbackRequest = async (req, res) => {
 
     sendCallbackEmail(request).catch((err) => {
       console.error("[CALLBACK EMAIL]", err.message);
+    });
+
+    // Push lead to TeleCRM (non-blocking)
+    pushLeadToTeleCRM({
+      name: request.name,
+      phone: request.phone,
+      email: request.email,
+      formType: "Callback Request",
+      details: { Department: request.department, Source: request.source },
     });
 
     res.status(201).json({

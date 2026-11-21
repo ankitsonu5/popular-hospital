@@ -3,6 +3,7 @@ import Doctor from "../models/Doctor.js";
 import Branch from "../models/Branch.js";
 import mongoose from "mongoose";
 import { sendBookingEmail } from "../services/emailService.js";
+import { pushLeadToTeleCRM } from "../services/telecrmService.js";
 
 // POST /api/bookings
 export const createBooking = async (req, res) => {
@@ -130,6 +131,22 @@ export const createBooking = async (req, res) => {
     // Dispatch email notification (non-blocking)
     sendBookingEmail(booking).catch((err) => {
       console.error("[EMAIL] Failed to send booking email:", err.message);
+    });
+
+    // Push lead to TeleCRM (non-blocking)
+    pushLeadToTeleCRM({
+      name: booking.patient_name,
+      phone: booking.patient_phone,
+      email: booking.patient_email,
+      formType: "Appointment Booking",
+      details: {
+        Doctor: booking.doctor?.name,
+        Branch: booking.branch?.name,
+        Date: booking.slot_date,
+        Time: booking.slot_time,
+        Notes: booking.notes,
+        Source: booking.source,
+      },
     });
 
     res.status(201).json({ id: booking._id, message: "Booking confirmed" });

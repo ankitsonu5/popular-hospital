@@ -1,5 +1,6 @@
 import Contact from "../models/Contact.js";
 import { sendContactEmail } from "../services/emailService.js";
+import { pushLeadToTeleCRM } from "../services/telecrmService.js";
 
 // POST /api/contacts — public
 export const createContact = async (req, res) => {
@@ -52,6 +53,26 @@ export const createContact = async (req, res) => {
     // Send email notification (non-blocking — don't fail request if email fails)
     sendContactEmail(contact).catch((err) => {
       console.error("[EMAIL] Failed to send contact email:", err.message);
+    });
+
+    // Push lead to TeleCRM (non-blocking)
+    pushLeadToTeleCRM({
+      name: contact.name,
+      phone: contact.phone,
+      email: contact.email,
+      international: contact.isInternational,
+      formType: contact.isInternational
+        ? "International Patient Enquiry"
+        : "Appointment Request",
+      details: {
+        Department: contact.department,
+        Location: contact.location,
+        "Preferred Date": contact.date,
+        "Preferred Timing": contact.timing,
+        Age: contact.age,
+        Country: contact.country,
+        Message: contact.message,
+      },
     });
 
     res.status(201).json({

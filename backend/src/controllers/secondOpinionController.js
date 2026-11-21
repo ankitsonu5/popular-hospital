@@ -1,5 +1,6 @@
 import SecondOpinion from "../models/SecondOpinion.js";
 import { sendSecondOpinionEmail } from "../services/emailService.js";
+import { pushLeadToTeleCRM } from "../services/telecrmService.js";
 
 // POST /api/second-opinions — public
 export const createSecondOpinion = async (req, res) => {
@@ -24,6 +25,14 @@ export const createSecondOpinion = async (req, res) => {
 
     sendSecondOpinionEmail(record).catch((err) => {
       console.error("[SECOND OPINION EMAIL]", err.message);
+    });
+
+    // Push lead to TeleCRM (non-blocking)
+    pushLeadToTeleCRM({
+      name: record.name,
+      phone: record.phone,
+      formType: "Second Opinion",
+      details: { Department: record.department, Message: record.message },
     });
 
     res.status(201).json({
