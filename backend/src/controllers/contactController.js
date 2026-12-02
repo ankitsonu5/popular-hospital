@@ -1,6 +1,6 @@
 import Contact from "../models/Contact.js";
 import { sendContactEmail } from "../services/emailService.js";
-import { pushLeadToTeleCRM } from "../services/telecrmService.js";
+import { pushLeadToTeleCRM, ENQUIRY } from "../services/telecrmService.js";
 
 // POST /api/contacts — public
 export const createContact = async (req, res) => {
@@ -57,20 +57,24 @@ export const createContact = async (req, res) => {
 
     // Push lead to TeleCRM (non-blocking)
     pushLeadToTeleCRM({
+      formType: contact.isInternational
+        ? "International Patient Enquiry"
+        : "Appointment Request",
       name: contact.name,
       phone: contact.phone,
       email: contact.email,
       international: contact.isInternational,
-      formType: contact.isInternational
-        ? "International Patient Enquiry"
-        : "Appointment Request",
-      details: {
-        Department: contact.department,
-        Location: contact.location,
+      enquiryTypes: [
+        contact.isInternational ? ENQUIRY.INTERNATIONAL : ENQUIRY.OPD,
+      ],
+      department: contact.department,
+      branch: contact.location,
+      slotTime: contact.timing,
+      age: contact.age,
+      country: contact.country,
+      concern: {
         "Preferred Date": contact.date,
-        "Preferred Timing": contact.timing,
-        Age: contact.age,
-        Country: contact.country,
+        "Preferred Time": contact.timing,
         Message: contact.message,
       },
     });

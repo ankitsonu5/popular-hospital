@@ -38,11 +38,21 @@ export const createCallbackRequest = async (req, res) => {
 
     // Push lead to TeleCRM (non-blocking)
     pushLeadToTeleCRM({
+      formType:
+        request.source === "notification_subscribe"
+          ? "Notification Subscribe"
+          : "Callback Request",
       name: request.name,
       phone: request.phone,
       email: request.email,
-      formType: "Callback Request",
-      details: { Department: request.department, Source: request.source },
+      department: request.department,
+      sourceExtra:
+        request.source &&
+        !["callback_form", "notification_subscribe", "undefined"].includes(
+          request.source,
+        )
+          ? request.source
+          : "",
     });
 
     res.status(201).json({

@@ -3,7 +3,11 @@ import Doctor from "../models/Doctor.js";
 import Branch from "../models/Branch.js";
 import mongoose from "mongoose";
 import { sendBookingEmail } from "../services/emailService.js";
-import { pushLeadToTeleCRM } from "../services/telecrmService.js";
+import {
+  pushLeadToTeleCRM,
+  ENQUIRY,
+  toEpochIST,
+} from "../services/telecrmService.js";
 
 // POST /api/bookings
 export const createBooking = async (req, res) => {
@@ -125,7 +129,11 @@ export const createBooking = async (req, res) => {
     });
 
     // Populate references for email notification readability
-    await booking.populate("doctor", "name");
+    await booking.populate({
+      path: "doctor",
+      select: "name speciality",
+      populate: { path: "speciality", select: "name" },
+    });
     await booking.populate("branch", "name");
 
     // Dispatch email notification (non-blocking)
@@ -135,17 +143,22 @@ export const createBooking = async (req, res) => {
 
     // Push lead to TeleCRM (non-blocking)
     pushLeadToTeleCRM({
+      formType:
+        booking.source === "chatbot"
+          ? "Appointment Booking (Chatbot)"
+          : "Appointment Booking",
       name: booking.patient_name,
       phone: booking.patient_phone,
       email: booking.patient_email,
-      formType: "Appointment Booking",
-      details: {
+      enquiryTypes: [ENQUIRY.OPD],
+      department: booking.doctor?.speciality?.name,
+      branch: booking.branch?.name,
+      slotTime: booking.slot_time,
+      appointmentAt: toEpochIST(booking.slot_date, booking.slot_time),
+      concern: {
         Doctor: booking.doctor?.name,
-        Branch: booking.branch?.name,
-        Date: booking.slot_date,
-        Time: booking.slot_time,
+        Slot: `${booking.slot_date} ${booking.slot_time}`,
         Notes: booking.notes,
-        Source: booking.source,
       },
     });
 
