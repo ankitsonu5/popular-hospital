@@ -271,23 +271,36 @@ export const pushLeadToTeleCRM = async (lead) => {
     .join(" | ");
   if (concernText) fields.concern_in_brief = concernText.substring(0, 2000);
 
+  const url = `${BASE_URL}/enterprise/${encodeURIComponent(enterpriseId)}/autoupdatelead`;
+
+  // Async API answers "OK" before processing, so a lead TeleCRM later rejects
+  // (e.g. one bad field type) never shows up and we never hear about it.
+  // Send the bare contact first — this always creates the lead — then the
+  // full details, which update the same lead (matched on phone).
+  const basic = { phone };
+  if (fields.name) basic.name = fields.name;
+  if (fields.email) basic.email = fields.email;
+
+  const first = await postLead(url, token, basic, `${formType} (basic)`, phone);
+  const full = await postLead(url, token, fields, formType, phone);
+  return full ?? first;
+};
+
+const postLead = async (url, token, fields, label, phone) => {
   try {
-    const res = await fetch(
-      `${BASE_URL}/enterprise/${encodeURIComponent(enterpriseId)}/autoupdatelead`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ fields }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
       },
-    );
+      body: JSON.stringify({ fields }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
 
     const text = await res.text();
     if (!res.ok) {
-      console.error(`[TELECRM] ${formType} → HTTP ${res.status}: ${text}`);
+      console.error(`[TELECRM] ${label} → HTTP ${res.status}: ${text}`);
       return null;
     }
 
@@ -295,16 +308,16 @@ export const pushLeadToTeleCRM = async (lead) => {
     try {
       data = JSON.parse(text);
     } catch {
-      /* non-JSON success body */
+      /* non-JSON success body, e.g. "OK" */
     }
     if (data?.status === "Error") {
-      console.error(`[TELECRM] ${formType} → ${data.errorMessage}`);
-    } else {
-      console.log(`[TELECRM] ${formType} → ${data?.status || "OK"} (${phone})`);
+      console.error(`[TELECRM] ${label} → ${data.errorMessage}`);
+      return null;
     }
-    return data;
+    console.log(`[TELECRM] ${label} → ${data?.status || text || "OK"} (${phone})`);
+    return data ?? text;
   } catch (err) {
-    console.error(`[TELECRM] ${formType} → request failed:`, err.message);
+    console.error(`[TELECRM] ${label} → request failed:`, err.message);
     return null;
   }
 };
