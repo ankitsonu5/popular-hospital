@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-19T09:46:29.148Z",
+ "generatedAt": "2026-12-09T13:05:25.688Z",
  "pages": [
   {
    "pageKey": "home",
@@ -7398,7 +7398,7 @@
    "pageKey": "doctors",
    "route": "/doctors",
    "label": "Doctors (Main Page)",
-   "group": "Popular Finds",
+   "group": "Popular",
    "sections": [
     {
      "key": "s1",
@@ -7647,7 +7647,7 @@
    "pageKey": "patient-reports",
    "route": "/patient-reports",
    "label": "Patient Reports (Main Page)",
-   "group": "Popular Finds",
+   "group": "Popular",
    "sections": [
     {
      "key": "s1",
@@ -7742,6 +7742,383 @@
        "type": "link",
        "label": "Button / Link 2",
        "default": " info@popularhospital.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pageKey": "pharmacy",
+   "route": "/pharmacy",
+   "label": "Pharmacy (Main Page)",
+   "group": "Popular",
+   "sections": [
+    {
+     "key": "s1",
+     "label": "Section 1 — Public Disclosure of Popular Medical Store Pharmacy",
+     "items": [
+      {
+       "key": "pharmacy_a95a20",
+       "type": "heading",
+       "label": "Heading 1",
+       "default": "Public Disclosure of Popular Medical Store Pharmacy"
+      },
+      {
+       "key": "pharmacy_3bbe77",
+       "type": "paragraph",
+       "label": "Paragraph 1",
+       "default": "Licence and medicine price information of Popular Medical Store (A Unit of Popular Medicare Ltd.) across our Varanasi and Mirzapur hospital branches, published for public awareness."
+      },
+      {
+       "key": "pharmacy_80784d",
+       "type": "text",
+       "label": "Text 1",
+       "default": "UPFSDA Order No. FSDA/Drug/2026–27/838, dated 01/10/2026"
+      }
+     ]
+    },
+    {
+     "key": "s2",
+     "label": "Section 2 — Pharmacy & Licence Details",
+     "items": [
+      {
+       "key": "pharmacy_348692",
+       "type": "heading",
+       "label": "Heading 1",
+       "default": "Pharmacy & Licence Details"
+      },
+      {
+       "key": "pharmacy_631a8e",
+       "type": "paragraph",
+       "label": "Paragraph 1",
+       "default": "Statutory Form 20 and Form 21 drug licence details issued by Food Safety and Drug Administration, UP (District - Varanasi) under the Drugs and Cosmetics Act, 1940 & Rules, 1945."
+      },
+      {
+       "key": "pharmacy_6376b5",
+       "type": "text",
+       "label": "Text 1",
+       "default": "M/s POPULAR MEDICAL STORES"
+      },
+      {
+       "key": "pharmacy_94522f",
+       "type": "text",
+       "label": "Text 2",
+       "default": "Food Safety & Drug Administration, UP (District - Varanasi)"
+      },
+      {
+       "key": "pharmacy_e5c2fd",
+       "type": "text",
+       "label": "Text 3",
+       "default": "Bazardiha, Kakarmatta, Varanasi, Uttar Pradesh — 221004"
+      },
+      {
+       "key": "pharmacy_86452f",
+       "type": "text",
+       "label": "Text 4",
+       "default": "Valid till 23/07/2027"
+      },
+      {
+       "key": "pharmacy_ce7a8d",
+       "type": "text",
+       "label": "Text 5",
+       "default": "UP65200001503"
+      },
+      {
+       "key": "pharmacy_8a1837",
+       "type": "text",
+       "label": "Text 6",
+       "default": "VNS/46/20/2002"
+      },
+      {
+       "key": "pharmacy_1c2f60",
+       "type": "text",
+       "label": "Text 7",
+       "default": "AKVA333606L"
+      },
+      {
+       "key": "pharmacy_c5627b",
+       "type": "text",
+       "label": "Text 8",
+       "default": "24/07/2002"
+      },
+      {
+       "key": "pharmacy_eb40df",
+       "type": "text",
+       "label": "Text 9",
+       "default": "23/07/2027"
+      },
+      {
+       "key": "pharmacy_86452f_2",
+       "type": "text",
+       "label": "Text 10",
+       "default": "Valid till 23/07/2027"
+      },
+      {
+       "key": "pharmacy_0c2608",
+       "type": "text",
+       "label": "Text 11",
+       "default": "UP65210001503"
+      },
+      {
+       "key": "pharmacy_d83c97",
+       "type": "text",
+       "label": "Text 12",
+       "default": "VNS/46/21/2002"
+      },
+      {
+       "key": "pharmacy_1c2f60_2",
+       "type": "text",
+       "label": "Text 13",
+       "default": "AKVA333606L"
+      },
+      {
+       "key": "pharmacy_c5627b_2",
+       "type": "text",
+       "label": "Text 14",
+       "default": "24/07/2002"
+      },
+      {
+       "key": "pharmacy_eb40df_2",
+       "type": "text",
+       "label": "Text 15",
+       "default": "23/07/2027"
+      },
+      {
+       "key": "pharmacy_1c2f60_3",
+       "type": "text",
+       "label": "Text 16",
+       "default": "AKVA333606L"
+      },
+      {
+       "key": "pharmacy_7103f4",
+       "type": "text",
+       "label": "Text 17",
+       "default": "03/08/2022"
+      },
+      {
+       "key": "pharmacy_08bbfa",
+       "type": "text",
+       "label": "Text 18",
+       "default": "5-Year Retention Fee Submitted"
+      },
+      {
+       "key": "pharmacy_3782be",
+       "type": "text",
+       "label": "Text 19",
+       "default": "Rule 63, Drugs & Cosmetics Rules, 1945"
+      }
+     ]
+    },
+    {
+     "key": "s3",
+     "label": "Section 3 — Registered Pharmacists",
+     "items": [
+      {
+       "key": "pharmacy_10c8b5",
+       "type": "heading",
+       "label": "Heading 1",
+       "default": "Registered Pharmacists"
+      },
+      {
+       "key": "pharmacy_6a389b",
+       "type": "paragraph",
+       "label": "Paragraph 1",
+       "default": "Pharmacy team & UP State Pharmacy Council registered pharmacists at Popular Medical Store."
+      },
+      {
+       "key": "pharmacy_bd8ac5",
+       "type": "image",
+       "label": "Image 1",
+       "default": "/images/pharmacy/medical_staffone_shivam.jpg",
+       "alt": "Mr. Shivam Prajapati"
+      },
+      {
+       "key": "pharmacy_463bd0",
+       "type": "paragraph",
+       "label": "Paragraph 2",
+       "default": "Mr. Shivam Prajapati"
+      },
+      {
+       "key": "pharmacy_9e91b3",
+       "type": "paragraph",
+       "label": "Paragraph 3",
+       "default": "B. Pharma"
+      },
+      {
+       "key": "pharmacy_66b26a",
+       "type": "text",
+       "label": "Text 1",
+       "default": "REG/301126/0246987"
+      },
+      {
+       "key": "pharmacy_e1e629",
+       "type": "image",
+       "label": "Image 2",
+       "default": "/images/pharmacy/medical_stafffour_manish.jpg",
+       "alt": "Manish Kumar"
+      },
+      {
+       "key": "pharmacy_76d7b4",
+       "type": "paragraph",
+       "label": "Paragraph 4",
+       "default": "Manish Kumar"
+      },
+      {
+       "key": "pharmacy_53bf9e",
+       "type": "paragraph",
+       "label": "Paragraph 5",
+       "default": "D. Pharma"
+      },
+      {
+       "key": "pharmacy_e82196",
+       "type": "text",
+       "label": "Text 2",
+       "default": "Reg/080925/0172244"
+      },
+      {
+       "key": "pharmacy_b6fa5e",
+       "type": "image",
+       "label": "Image 3",
+       "default": "/images/pharmacy/medical_stafftwo_ambuj_pal.png",
+       "alt": "Mr. Ambuj Pal"
+      },
+      {
+       "key": "pharmacy_fc248c",
+       "type": "paragraph",
+       "label": "Paragraph 6",
+       "default": "Mr. Ambuj Pal"
+      },
+      {
+       "key": "pharmacy_9e91b3_2",
+       "type": "paragraph",
+       "label": "Paragraph 7",
+       "default": "B. Pharma"
+      },
+      {
+       "key": "pharmacy_fb25db",
+       "type": "text",
+       "label": "Text 3",
+       "default": "Reg/240725/0166720"
+      }
+     ]
+    },
+    {
+     "key": "s4",
+     "label": "Section 4 — Medicine Price List",
+     "items": [
+      {
+       "key": "pharmacy_94b1d6",
+       "type": "heading",
+       "label": "Heading 1",
+       "default": "Medicine Price List"
+      },
+      {
+       "key": "pharmacy_97f328",
+       "type": "paragraph",
+       "label": "Paragraph 1",
+       "default": "Search by manufacturer, brand or generic drug name."
+      },
+      {
+       "key": "pharmacy_c96612",
+       "type": "paragraph",
+       "label": "Paragraph 2",
+       "default": "Price to Retail (PTR) is the price at which the hospital pharmacy purchases the medicine from the manufacturer or marketer."
+      },
+      {
+       "key": "pharmacy_4291f5",
+       "type": "paragraph",
+       "label": "Paragraph 3",
+       "default": "Price to Consumer (PTC) is the price fixed by the hospital pharmacy for selling the medicine to the patient."
+      },
+      {
+       "key": "pharmacy_ee1598",
+       "type": "paragraph",
+       "label": "Paragraph 4",
+       "default": "Prices are per unit. GST is not included."
+      }
+     ]
+    },
+    {
+     "key": "s5",
+     "label": "Section 5 — Your health is our top priority.",
+     "items": [
+      {
+       "key": "pharmacy_af41ca",
+       "type": "paragraph",
+       "label": "Paragraph 1",
+       "default": "Get in touch today"
+      },
+      {
+       "key": "pharmacy_85b1d6",
+       "type": "heading",
+       "label": "Heading 1",
+       "default": "Your health is our top priority."
+      },
+      {
+       "key": "pharmacy_3c2279",
+       "type": "text",
+       "label": "Text 1",
+       "default": "Book your appointment or call our 24×7 pharmacy helpline."
+      },
+      {
+       "key": "pharmacy_003d87",
+       "type": "link",
+       "label": "Button / Link 1",
+       "default": "Book Appointment"
+      },
+      {
+       "key": "pharmacy_951297",
+       "type": "link",
+       "label": "Button / Link 2",
+       "default": "+91-7800001895"
+      },
+      {
+       "key": "pharmacy_859a7b",
+       "type": "text",
+       "label": "Text 2",
+       "default": "32+"
+      },
+      {
+       "key": "pharmacy_09c6b1",
+       "type": "text",
+       "label": "Text 3",
+       "default": "Years of Service"
+      },
+      {
+       "key": "pharmacy_c41127",
+       "type": "text",
+       "label": "Text 4",
+       "default": "24/7"
+      },
+      {
+       "key": "pharmacy_73e348",
+       "type": "text",
+       "label": "Text 5",
+       "default": "Emergency Pharmacy"
+      },
+      {
+       "key": "pharmacy_1b6453",
+       "type": "text",
+       "label": "Text 6",
+       "default": "4"
+      },
+      {
+       "key": "pharmacy_14928c",
+       "type": "text",
+       "label": "Text 7",
+       "default": "Pharmacy Branches"
+      },
+      {
+       "key": "pharmacy_d6537c",
+       "type": "text",
+       "label": "Text 8",
+       "default": "450+"
+      },
+      {
+       "key": "pharmacy_eedb18",
+       "type": "text",
+       "label": "Text 9",
+       "default": "Hospital Beds"
       }
      ]
     }
@@ -10625,7 +11002,7 @@
    "pageKey": "stories",
    "route": "/stories",
    "label": "Stories (Main Page)",
-   "group": "Popular Finds",
+   "group": "Popular",
    "sections": [
     {
      "key": "s1",

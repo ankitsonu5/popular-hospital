@@ -21,16 +21,18 @@ const INCLUDED_ROOTS = new Set([
   "stories",
   "our-locations",
   "doctors",
+  "pharmacy",
   "patient-reports",
 ]);
 
 const GROUP_BY_ROOT = {
   "": "Home",
   about: "About Us",
-  "our-locations": "Popular Finds",
-  stories: "Popular Finds",
-  doctors: "Popular Finds",
-  "patient-reports": "Popular Finds",
+  "our-locations": "Popular",
+  stories: "Popular",
+  doctors: "Popular",
+  pharmacy: "Popular",
+  "patient-reports": "Popular",
   departments: "Departments",
   services: "Services",
   careers: "Careers",
@@ -55,7 +57,7 @@ export function describeRoute(route) {
   if (segs.length === 0) return { pageKey: "home", label: "Home Page", group };
   const pageKey = segs.join("-");
   const rest = segs.slice(1).map(titleize).join(" › ");
-  const head = segs.length === 1 ? titleize(segs[0]) : group === "Media & Blog" || group === "Popular Finds" ? titleize(segs[0]) : group;
+  const head = segs.length === 1 ? titleize(segs[0]) : group === "Media & Blog" || group === "Popular" || group === "Popular Finds" ? titleize(segs[0]) : group;
   const label = segs.length === 1 ? `${head} (Main Page)` : `${head} › ${rest}`;
   return { pageKey, label, group };
 }

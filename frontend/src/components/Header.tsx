@@ -49,6 +49,7 @@ const menuItems: MenuItem[] = [
     label: "Popular",
     dropdown: [
       { label: "Our Doctors", href: "/doctors" },
+      { label: "Pharmacy", href: "/pharmacy" },
       { label: "Our Locations", href: "/our-locations" },
       { label: "Best Hospital in Varanasi", href: "/best-hospital-in-varanasi" },
       { label: "Patients Testimonial", href: "/stories" },
@@ -158,6 +159,7 @@ const popularFindsIconBasePath = "/images/download/popular_finds_icons";
 
 const popularFindsIconMap: Record<string, string> = {
   "Our Doctors": `${popularFindsIconBasePath}/doctors.svg`,
+  Pharmacy: `${popularFindsIconBasePath}/pharmacy.svg`,
   "Our Locations": `${popularFindsIconBasePath}/international-patients.svg`,
   "Best Hospital in Varanasi": `${popularFindsIconBasePath}/emergency-trauma.svg`,
   "Patients Testimonial": `${popularFindsIconBasePath}/testimonials.svg`,
@@ -346,6 +348,7 @@ export function Header() {
       if (item.label === "Popular" || item.label === "Popular Finds") {
         return (
           pathname.startsWith("/doctors") ||
+          pathname.startsWith("/pharmacy") ||
           pathname.startsWith("/stories") ||
           pathname === "/services/international-patients" ||
           pathname === "/services/free-opd-offer" ||

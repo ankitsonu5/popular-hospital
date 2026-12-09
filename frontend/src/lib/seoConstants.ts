@@ -15,6 +15,7 @@ export const STANDARD_PAGES = [
 
   // Popular Finds
   { group: "Popular Finds", label: "Our Doctors", route: "/doctors", defaultTitle: "Find Doctors", defaultDescription: "Search and book doctors by speciality and branch at Popular Hospital. View profiles, qualifications, and consultation fees." },
+  { group: "Popular Finds", label: "Pharmacy", route: "/pharmacy", defaultTitle: "Popular Medical Store | 24×7 Hospital Pharmacy Network — Varanasi & Mirzapur", defaultDescription: "Popular Medical Store — 24×7 licensed hospital pharmacy network across BLW Varanasi, Bachhaon, Mirzapur, and City Hospital Sigra. Authentic medicines, cold-chain vaccines, and surgical consumables." },
   { group: "Popular Finds", label: "Patients Testimonial", route: "/stories", defaultTitle: "Patient Stories | Popular Hospital", defaultDescription: "Hear directly from our patients about their experiences and successful recovery journeys at Popular Hospital." },
   { group: "Popular Finds", label: "Patient Reports", route: "/patient-reports" },
   { group: "Popular Finds", label: "Free OPD and Offer", route: "/opd", defaultTitle: "OPD - Outpatient Department", defaultDescription: "OPD timings, walk-in information, and how to book OPD at Popular Hospital branches." },

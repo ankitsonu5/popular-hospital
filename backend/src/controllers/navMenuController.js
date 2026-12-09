@@ -71,6 +71,7 @@ const DEFAULT_MENUS = [
     hidden: false,
     items: [
       { label: "Our Doctors", href: "/doctors", hidden: false },
+      { label: "Pharmacy", href: "/pharmacy", hidden: false },
       { label: "Our Locations", href: "/our-locations", hidden: false },
       { label: "Best Hospital in Varanasi", href: "/best-hospital-in-varanasi", hidden: false },
       { label: "Patients Testimonial", href: "/stories", hidden: false },
