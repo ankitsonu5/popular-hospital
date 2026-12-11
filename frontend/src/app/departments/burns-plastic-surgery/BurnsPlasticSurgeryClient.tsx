@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import DepartmentMedicalExperts from "@/components/DepartmentMedicalExperts";
-import GetCallBackButton from "@/components/GetCallBackButton";
 import { CImage, T } from "@/components/content/Editable";
+import DepartmentHero from "@/components/DepartmentHero";
 
 /* ─── Data (exact from original page) ─── */
 
@@ -60,34 +60,29 @@ export default function BurnsPlasticSurgeryClient({
   return (
     <main className="min-h-screen bg-white overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
-      <section className="relative w-full bg-[#0b1c43] overflow-hidden flex items-center uppercase tracking-tight h-[230px] md:h-[200px] xl:h-[170px] 2xl:h-[clamp(200px,13.02vw,420px)] py-8 md:py-10 xl:py-6 2xl:py-[clamp(2.4rem,2.5vw,5rem)]">
-        <div className="absolute inset-0 z-0">
-          <CImage k="departments-burns-plastic-surgery_1812b3"
+      <DepartmentHero
+        eyebrow="Reconstructive & Burn Care"
+        h1Prefix="Department of"
+        h1Highlight={<T k="departments-burns-plastic-surgery_a6b188" d={"Burns & Plastic Surgery"} />}
+        subtitle="Specialized burns unit, reconstructive microsurgery, trauma reconstruction, and cosmetic plastic surgery care in Varanasi."
+        highlights={["Dedicated Burns Unit","Reconstructive Microsurgery","Trauma & Hand Surgery","24×7 Burn Emergency"]}
+        emergencyLabel="24x7 Burn Emergency: +91-7800001895"
+        image={
+          <CImage
+            k="departments-burns-plastic-surgery_1812b3"
             src="/images/banners/plastic_surgery.png"
             alt="Burns & Plastic Surgery Banner"
             fill
-            className="object-cover object-center opacity-70 mix-blend-overlay"
+            sizes="320px"
             priority
+            className="object-cover object-[80%_50%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1c43] via-[#0b1c43]/90 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-5xl 2xl:max-w-[clamp(1024px,66.67vw,1920px)] px-4 h-full flex flex-col justify-center">
-          <div className="animate-fade-in-up max-w-3xl">
-            <h1 className="font-bold text-white mb-6 2xl:mb-[1.25vw] leading-tight font-heading text-lg sm:text-[min(2.25rem,3.4vw)] sm:whitespace-nowrap"><T k="departments-burns-plastic-surgery_a6b188" d={"Department of Burns & Plastic Surgery"} /></h1>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/book"
-                className="bg-[#E85222] hover:bg-[#E85222] text-white px-8 py-3.5 2xl:px-[2em] 2xl:py-[0.875em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold transition-all transform hover:scale-105 shadow-xl shadow-[#E85222]/30 flex items-center gap-2 uppercase text-sm tracking-wide"
-              ><T k="departments-burns-plastic-surgery_003d87" d={"Book Appointment"} /></Link>
-              <GetCallBackButton
-                department="Burns & Plastic Surgery"
-                className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 2xl:px-[2em] 2xl:py-[0.875em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold backdrop-blur-sm transition-all border border-white/20 flex items-center gap-2 uppercase text-sm tracking-wide"
-              ><T k="departments-burns-plastic-surgery_fef4e0" d={"Get a Call Back"} /></GetCallBackButton>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        callbackDepartment="Burns & Plastic Surgery"
+        specialitySlug="burns-plastic-surgery"
+        teamLabel="Burns & Plastic Surgery"
+        searchPlaceholder="Search for Plastic Surgeons"
+      />
 
       {/* ═══════ OUR MEDICAL EXPERTS (DIRECTLY UNDER BANNER) ═══════ */}
       <DepartmentMedicalExperts doctors={doctors} />

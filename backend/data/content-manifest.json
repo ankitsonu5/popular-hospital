@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T13:05:25.688Z",
+ "generatedAt": "2026-12-11T10:17:44.669Z",
  "pages": [
   {
    "pageKey": "home",
@@ -7792,120 +7792,6 @@
        "type": "paragraph",
        "label": "Paragraph 1",
        "default": "Statutory Form 20 and Form 21 drug licence details issued by Food Safety and Drug Administration, UP (District - Varanasi) under the Drugs and Cosmetics Act, 1940 & Rules, 1945."
-      },
-      {
-       "key": "pharmacy_6376b5",
-       "type": "text",
-       "label": "Text 1",
-       "default": "M/s POPULAR MEDICAL STORES"
-      },
-      {
-       "key": "pharmacy_94522f",
-       "type": "text",
-       "label": "Text 2",
-       "default": "Food Safety & Drug Administration, UP (District - Varanasi)"
-      },
-      {
-       "key": "pharmacy_e5c2fd",
-       "type": "text",
-       "label": "Text 3",
-       "default": "Bazardiha, Kakarmatta, Varanasi, Uttar Pradesh — 221004"
-      },
-      {
-       "key": "pharmacy_86452f",
-       "type": "text",
-       "label": "Text 4",
-       "default": "Valid till 23/07/2027"
-      },
-      {
-       "key": "pharmacy_ce7a8d",
-       "type": "text",
-       "label": "Text 5",
-       "default": "UP65200001503"
-      },
-      {
-       "key": "pharmacy_8a1837",
-       "type": "text",
-       "label": "Text 6",
-       "default": "VNS/46/20/2002"
-      },
-      {
-       "key": "pharmacy_1c2f60",
-       "type": "text",
-       "label": "Text 7",
-       "default": "AKVA333606L"
-      },
-      {
-       "key": "pharmacy_c5627b",
-       "type": "text",
-       "label": "Text 8",
-       "default": "24/07/2002"
-      },
-      {
-       "key": "pharmacy_eb40df",
-       "type": "text",
-       "label": "Text 9",
-       "default": "23/07/2027"
-      },
-      {
-       "key": "pharmacy_86452f_2",
-       "type": "text",
-       "label": "Text 10",
-       "default": "Valid till 23/07/2027"
-      },
-      {
-       "key": "pharmacy_0c2608",
-       "type": "text",
-       "label": "Text 11",
-       "default": "UP65210001503"
-      },
-      {
-       "key": "pharmacy_d83c97",
-       "type": "text",
-       "label": "Text 12",
-       "default": "VNS/46/21/2002"
-      },
-      {
-       "key": "pharmacy_1c2f60_2",
-       "type": "text",
-       "label": "Text 13",
-       "default": "AKVA333606L"
-      },
-      {
-       "key": "pharmacy_c5627b_2",
-       "type": "text",
-       "label": "Text 14",
-       "default": "24/07/2002"
-      },
-      {
-       "key": "pharmacy_eb40df_2",
-       "type": "text",
-       "label": "Text 15",
-       "default": "23/07/2027"
-      },
-      {
-       "key": "pharmacy_1c2f60_3",
-       "type": "text",
-       "label": "Text 16",
-       "default": "AKVA333606L"
-      },
-      {
-       "key": "pharmacy_7103f4",
-       "type": "text",
-       "label": "Text 17",
-       "default": "03/08/2022"
-      },
-      {
-       "key": "pharmacy_08bbfa",
-       "type": "text",
-       "label": "Text 18",
-       "default": "5-Year Retention Fee Submitted"
-      },
-      {
-       "key": "pharmacy_3782be",
-       "type": "text",
-       "label": "Text 19",
-       "default": "Rule 63, Drugs & Cosmetics Rules, 1945"
       }
      ]
     },
@@ -7924,81 +7810,6 @@
        "type": "paragraph",
        "label": "Paragraph 1",
        "default": "Pharmacy team & UP State Pharmacy Council registered pharmacists at Popular Medical Store."
-      },
-      {
-       "key": "pharmacy_bd8ac5",
-       "type": "image",
-       "label": "Image 1",
-       "default": "/images/pharmacy/medical_staffone_shivam.jpg",
-       "alt": "Mr. Shivam Prajapati"
-      },
-      {
-       "key": "pharmacy_463bd0",
-       "type": "paragraph",
-       "label": "Paragraph 2",
-       "default": "Mr. Shivam Prajapati"
-      },
-      {
-       "key": "pharmacy_9e91b3",
-       "type": "paragraph",
-       "label": "Paragraph 3",
-       "default": "B. Pharma"
-      },
-      {
-       "key": "pharmacy_66b26a",
-       "type": "text",
-       "label": "Text 1",
-       "default": "REG/301126/0246987"
-      },
-      {
-       "key": "pharmacy_e1e629",
-       "type": "image",
-       "label": "Image 2",
-       "default": "/images/pharmacy/medical_stafffour_manish.jpg",
-       "alt": "Manish Kumar"
-      },
-      {
-       "key": "pharmacy_76d7b4",
-       "type": "paragraph",
-       "label": "Paragraph 4",
-       "default": "Manish Kumar"
-      },
-      {
-       "key": "pharmacy_53bf9e",
-       "type": "paragraph",
-       "label": "Paragraph 5",
-       "default": "D. Pharma"
-      },
-      {
-       "key": "pharmacy_e82196",
-       "type": "text",
-       "label": "Text 2",
-       "default": "Reg/080925/0172244"
-      },
-      {
-       "key": "pharmacy_b6fa5e",
-       "type": "image",
-       "label": "Image 3",
-       "default": "/images/pharmacy/medical_stafftwo_ambuj_pal.png",
-       "alt": "Mr. Ambuj Pal"
-      },
-      {
-       "key": "pharmacy_fc248c",
-       "type": "paragraph",
-       "label": "Paragraph 6",
-       "default": "Mr. Ambuj Pal"
-      },
-      {
-       "key": "pharmacy_9e91b3_2",
-       "type": "paragraph",
-       "label": "Paragraph 7",
-       "default": "B. Pharma"
-      },
-      {
-       "key": "pharmacy_fb25db",
-       "type": "text",
-       "label": "Text 3",
-       "default": "Reg/240725/0166720"
       }
      ]
     },
@@ -8016,7 +7827,7 @@
        "key": "pharmacy_97f328",
        "type": "paragraph",
        "label": "Paragraph 1",
-       "default": "Search by manufacturer, brand or generic drug name."
+       "default": "Search by brand or generic drug name."
       },
       {
        "key": "pharmacy_c96612",

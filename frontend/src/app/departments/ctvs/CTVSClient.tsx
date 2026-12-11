@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import DepartmentMedicalExperts from "@/components/DepartmentMedicalExperts";
-import GetCallBackButton from "@/components/GetCallBackButton";
 import { CImage, T } from "@/components/content/Editable";
+import DepartmentHero from "@/components/DepartmentHero";
 
 /* ─── Data ─── */
 
@@ -160,60 +160,29 @@ export default function CTVSClient({ doctors }: { doctors: DoctorCard[] }) {
   return (
     <main className="min-h-screen bg-white">
       {/* ═══════ HERO SECTION ═══════ */}
-      <section className="relative w-full bg-[#0b1c43] overflow-hidden flex items-center uppercase tracking-tight h-[230px] md:h-[200px] xl:h-[170px] 2xl:h-[clamp(200px,13.02vw,420px)] py-8 md:py-10 xl:py-6 2xl:py-[clamp(2.4rem,2.5vw,5rem)]">
-        <div className="absolute inset-0 z-0">
-          <CImage k="departments-ctvs_3e872e"
+      <DepartmentHero
+        eyebrow="Advanced Cardiothoracic Care"
+        h1Prefix="Department of"
+        h1Highlight={<T k="departments-ctvs_67d0c4" d={"CTVS"} />}
+        subtitle="Comprehensive Cardiothoracic & Vascular Surgery in Varanasi, including beating-heart CABG, valve replacement, and minimally invasive heart surgery."
+        highlights={["Beating Heart CABG","Valve Repair & Replacement","Minimally Invasive Surgery","24×7 Cardiac ICU"]}
+        emergencyLabel="24x7 Cardiac Surgery Support: +91-7800001895"
+        image={
+          <CImage
+            k="departments-ctvs_3e872e"
             src="/images/banners/cardiothoracic_banner.png"
             alt="Heart and Vascular Care"
             fill
-            className="object-cover object-center opacity-70 mix-blend-overlay"
+            sizes="320px"
             priority
+            className="object-cover object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1c43] via-[#0b1c43]/90 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-5xl 2xl:max-w-[clamp(1024px,66.67vw,1920px)] px-6 h-full flex flex-col justify-center">
-          <div className="animate-fade-in-up max-w-3xl">
-            <h1 className="font-bold text-white mb-6 2xl:mb-[1.25vw] leading-[1.1] font-heading text-lg sm:text-[min(2.25rem,4.33vw)] sm:whitespace-nowrap"><T k="departments-ctvs_67d0c4" d={"Department of CTVS"} /></h1>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/book"
-                className="bg-[#E85222] hover:bg-[#E85222] text-white px-10 py-4 2xl:px-[2.5em] 2xl:py-[1em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold transition-all transform hover:scale-105 shadow-xl shadow-[#E85222]/30 flex items-center justify-center gap-2 text-center"
-              >
-                <svg
-                  className="w-5 h-5 2xl:w-[1.25em] 2xl:h-[1.25em]"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg><T k="departments-ctvs_687bd9" d={"Book An Appointment"} /></Link>
-              <GetCallBackButton
-                department="Cardiothoracic & Vascular Surgery (CTVS)"
-                className="bg-white/10 hover:bg-white/20 text-white px-10 py-4 2xl:px-[2.5em] 2xl:py-[1em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold backdrop-blur-sm transition-all border border-white/20 flex items-center justify-center gap-2"
-              >
-                <svg
-                  className="w-5 h-5 2xl:w-[1.25em] 2xl:h-[1.25em]"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg><T k="departments-ctvs_fef4e0" d={"Get a Call Back"} /></GetCallBackButton>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        callbackDepartment="Cardiothoracic & Vascular Surgery (CTVS)"
+        specialitySlug="ctvs"
+        teamLabel="CTVS"
+        searchPlaceholder="Search for CTVS Surgeons"
+      />
 
       {/* ═══════ OUR MEDICAL EXPERTS (DIRECTLY UNDER BANNER) ═══════ */}
       <DepartmentMedicalExperts doctors={doctors} />

@@ -17,8 +17,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import DepartmentMedicalExperts from "@/components/DepartmentMedicalExperts";
-import GetCallBackButton from "@/components/GetCallBackButton";
 import { CImage, T } from "@/components/content/Editable";
+import DepartmentHero from "@/components/DepartmentHero";
 
 /* ─── Data ─── */
 
@@ -154,34 +154,29 @@ export default function RespiratoryClient({
   return (
     <main className="min-h-screen bg-slate-50/20 overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
-      <section className="relative w-full bg-[#164e63] overflow-hidden flex items-center uppercase tracking-tight h-[230px] md:h-[200px] xl:h-[170px] 2xl:h-[clamp(200px,13.02vw,420px)] py-8 md:py-10 xl:py-6 2xl:py-[clamp(2.4rem,2.5vw,5rem)]">
-        <div className="absolute inset-0 z-0">
-          <CImage k="departments-respiratory_012a0b"
+      <DepartmentHero
+        eyebrow="Advanced Lung & Breathing Care"
+        h1Prefix="Department of"
+        h1Highlight={<T k="departments-respiratory_6d1374" d={"Respiratory Medicine"} />}
+        subtitle="Specialized pulmonary care in Varanasi for asthma, COPD, tuberculosis, pneumonia, sleep apnea, and bronchoscopy procedures."
+        highlights={["Asthma & COPD Clinic","Pulmonary Function (PFT)","Bronchoscopy Facility","24×7 Respiratory ICU"]}
+        emergencyLabel="24x7 Respiratory Helpline: +91-7800001895"
+        image={
+          <CImage
+            k="departments-respiratory_012a0b"
             src="/images/banners/respiratory_medicine.png"
             alt="Respiratory Care"
             fill
-            className="object-cover object-center opacity-70 mix-blend-overlay"
+            sizes="320px"
             priority
+            className="object-cover object-[85%_50%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#164e63] via-[#164e63]/90 to-transparent" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-400/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-5xl 2xl:max-w-[clamp(1024px,66.67vw,1920px)] px-4 h-full flex flex-col justify-center">
-          <div className="animate-fade-in-up max-w-3xl">
-            <h1 className="font-bold text-white mb-6 2xl:mb-[1.25vw] leading-tight font-heading text-lg sm:text-[min(2.25rem,3.7vw)] sm:whitespace-nowrap"><T k="departments-respiratory_6d1374" d={"Department of Respiratory Medicine"} /></h1>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/book"
-                className="bg-[#E85222] hover:bg-[#E85222] text-white px-8 py-3.5 2xl:px-[2em] 2xl:py-[0.875em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold transition-all transform hover:scale-105 shadow-xl shadow-[#E85222]/30 flex items-center justify-center gap-2 text-center uppercase text-sm tracking-wide"
-              ><T k="departments-respiratory_003d87" d={"Book Appointment"} /></Link>
-              <GetCallBackButton
-                department="Respiratory Medicine"
-                className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 2xl:px-[2em] 2xl:py-[0.875em] 2xl:text-[clamp(0.8rem,0.833vw,1.4rem)] rounded-full font-bold backdrop-blur-sm transition-all border border-white/20 flex items-center justify-center gap-2 uppercase text-sm tracking-wide"
-              ><T k="departments-respiratory_fef4e0" d={"Get a Call Back"} /></GetCallBackButton>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        callbackDepartment="Respiratory Medicine"
+        specialitySlug="respiratory"
+        teamLabel="Respiratory Medicine"
+        searchPlaceholder="Search for Pulmonologists"
+      />
 
       {/* ═══════ OUR MEDICAL EXPERTS (DIRECTLY UNDER BANNER) ═══════ */}
       <DepartmentMedicalExperts doctors={doctors} />

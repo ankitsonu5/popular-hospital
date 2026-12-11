@@ -163,6 +163,22 @@ import {
   resetPageContent,
   resetPageContentByKey,
 } from "../controllers/pageContentController.js";
+import {
+  getAdminLicences,
+  createLicence,
+  updateLicence,
+  deleteLicence,
+  getAdminPharmacists,
+  createPharmacist,
+  updatePharmacist,
+  deletePharmacist,
+  uploadPharmacyImage,
+  getAdminMedicines,
+  createMedicine,
+  updateMedicine,
+  deleteMedicine,
+  updatePriceMeta,
+} from "../controllers/pharmacyController.js";
 
 const router = Router();
 
@@ -418,5 +434,30 @@ router.post(
   uploadPageImage.single("image"),
   uploadPageContentImage
 );
+
+// ── Pharmacy Management ──────────────────────────────────────────────────────
+router.get("/pharmacy/licences", getAdminLicences);
+router.post("/pharmacy/licences", createLicence);
+router.put("/pharmacy/licences/:id", updateLicence);
+router.delete("/pharmacy/licences/:id", deleteLicence);
+
+router.get("/pharmacy/pharmacists", getAdminPharmacists);
+router.post(
+  "/pharmacy/pharmacists",
+  uploadPharmacyImage.single("image"),
+  createPharmacist,
+);
+router.put(
+  "/pharmacy/pharmacists/:id",
+  uploadPharmacyImage.single("image"),
+  updatePharmacist,
+);
+router.delete("/pharmacy/pharmacists/:id", deletePharmacist);
+
+router.get("/pharmacy/medicines", getAdminMedicines);
+router.post("/pharmacy/medicines", createMedicine);
+router.put("/pharmacy/medicines/:id", updateMedicine);
+router.delete("/pharmacy/medicines/:id", deleteMedicine);
+router.put("/pharmacy/price-meta", updatePriceMeta);
 
 export default router;

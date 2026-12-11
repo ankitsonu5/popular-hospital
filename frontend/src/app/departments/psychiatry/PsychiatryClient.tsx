@@ -15,8 +15,8 @@ import {
   Shield,
 } from "lucide-react";
 import DepartmentMedicalExperts from "@/components/DepartmentMedicalExperts";
-import GetCallBackButton from "@/components/GetCallBackButton";
 import { CImage, T } from "@/components/content/Editable";
+import DepartmentHero from "@/components/DepartmentHero";
 
 /* ─── Data ─── */
 
@@ -123,34 +123,29 @@ export default function PsychiatryClient({
   return (
     <main className="min-h-screen bg-slate-50/20 overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
-      <section className="relative w-full bg-gradient-to-br from-[#2e1065] to-[#4c1d95] overflow-hidden flex items-center uppercase tracking-tight h-[230px] md:h-[200px] xl:h-[170px] 2xl:h-[clamp(200px,13.02vw,420px)] py-8 md:py-10 xl:py-6 2xl:py-[clamp(2.4rem,2.5vw,5rem)]">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(139,92,246,0.15),transparent)]" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-violet-400/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-          <CImage k="departments-psychiatry_3c62e9"
+      <DepartmentHero
+        eyebrow="Compassionate Mental Health Care"
+        h1Prefix="Department of"
+        h1Highlight={<T k="departments-psychiatry_7a6aca" d={"Psychiatry"} />}
+        subtitle="Confidential psychiatric consultation, psychotherapy, stress & anxiety management, and de-addiction support in Varanasi."
+        highlights={["Depression & Anxiety Care","Child & Adolescent Care","De-Addiction Support","Confidential Counselling"]}
+        emergencyLabel="Mental Health Helpline: +91-7800001895"
+        image={
+          <CImage
+            k="departments-psychiatry_3c62e9"
             src="/images/banners/psychiatry_banner.png"
             alt="Psychiatry Department Banner"
             fill
-            className="object-cover object-center opacity-40 mix-blend-overlay"
+            sizes="320px"
             priority
+            className="object-cover object-right"
           />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-5xl 2xl:max-w-7xl px-6 h-full flex flex-col justify-center">
-          <div className="animate-fade-in-up max-w-3xl">
-            <h1 className="font-bold text-white mb-6 leading-[1.1] font-heading text-lg sm:text-[min(2.25rem,3.59vw)] sm:whitespace-nowrap"><T k="departments-psychiatry_7a6aca" d={"Department of Psychiatry"} /></h1>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/book"
-                className="bg-[#E85222] hover:bg-[#E85222] text-white px-10 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl shadow-[#E85222]/30 flex items-center justify-center gap-2 uppercase text-sm tracking-wide"
-              ><T k="departments-psychiatry_003d87" d={"Book Appointment"} /></Link>
-              <GetCallBackButton
-                department="Psychiatry"
-                className="bg-white/10 hover:bg-white/20 text-white px-10 py-4 rounded-full font-bold backdrop-blur-sm transition-all border border-white/20 flex items-center justify-center gap-2 uppercase text-sm tracking-wide"
-              ><T k="departments-psychiatry_fef4e0" d={"Get a Call Back"} /></GetCallBackButton>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        callbackDepartment="Psychiatry"
+        specialitySlug="psychiatry"
+        teamLabel="Psychiatry"
+        searchPlaceholder="Search for Psychiatrists"
+      />
 
       {/* ═══════ OUR MEDICAL EXPERTS (DIRECTLY UNDER BANNER) ═══════ */}
       <DepartmentMedicalExperts doctors={doctors} />

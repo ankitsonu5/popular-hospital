@@ -14,6 +14,7 @@ export const ADMIN_FEATURES = [
   { key: "patient-reports", label: "Patient Reports" },
   { key: "second-opinions", label: "Second Opinion" },
   { key: "departments", label: "Departments" },
+  { key: "pharmacy", label: "Pharmacy" },
   { key: "manage-content", label: "Manage Content" },
   { key: "site-content", label: "Site Content" },
   { key: "nav-menu", label: "Nav Menu Manager" },

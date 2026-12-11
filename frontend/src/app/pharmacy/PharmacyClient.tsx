@@ -1,16 +1,84 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   POPULAR_MEDICINE_PRICES,
   POPULAR_PRICE_LIST_META,
+  REGISTERED_PHARMACISTS,
+  MedicinePriceItem,
 } from "@/data/pharmacyData";
+import { getImageUrl } from "@/lib/api";
 import "./pharmacy.css";
-import { CImage, T } from "@/components/content/Editable";
+import { T } from "@/components/content/Editable";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 25;
+
+export interface PharmacyLicenceItem {
+  _id?: string;
+  pharmacyName: string;
+  licensingAuthority: string;
+  licensedAddress: string;
+  form20Title: string;
+  form20StatusBadge: string;
+  form20NewLicenceNo: string;
+  form20OldLicenceNo: string;
+  form20CertificateNo: string;
+  form20IssueDate: string;
+  form20ValidityDate: string;
+  form21Title: string;
+  form21StatusBadge: string;
+  form21NewLicenceNo: string;
+  form21OldLicenceNo: string;
+  form21CertificateNo: string;
+  form21IssueDate: string;
+  form21ValidityDate: string;
+  certificateNo: string;
+  retentionCertificateDate: string;
+  retentionStatus: string;
+  regulatoryRule: string;
+}
+
+export interface PharmacyPharmacistItem {
+  _id?: string;
+  name: string;
+  qualification?: string;
+  registrationNo?: string;
+  image: string;
+}
+
+export interface PharmacyPriceMeta {
+  updatedOn: string;
+  note: string;
+}
+
+const DEFAULT_LICENCES: PharmacyLicenceItem[] = [
+  {
+    pharmacyName: "M/s POPULAR MEDICAL STORES",
+    licensingAuthority:
+      "Food Safety & Drug Administration, UP (District - Varanasi)",
+    licensedAddress:
+      "Bazardiha, Kakarmatta, Varanasi, Uttar Pradesh — 221004",
+    form20Title: "Form 20",
+    form20StatusBadge: "Valid till 23/07/2027",
+    form20NewLicenceNo: "UP65200001503",
+    form20OldLicenceNo: "VNS/46/20/2002",
+    form20CertificateNo: "AKVA333606L",
+    form20IssueDate: "24/07/2002",
+    form20ValidityDate: "23/07/2027",
+    form21Title: "Form 21",
+    form21StatusBadge: "Valid till 23/07/2027",
+    form21NewLicenceNo: "UP65210001503",
+    form21OldLicenceNo: "VNS/46/21/2002",
+    form21CertificateNo: "AKVA333606L",
+    form21IssueDate: "24/07/2002",
+    form21ValidityDate: "23/07/2027",
+    certificateNo: "AKVA333606L",
+    retentionCertificateDate: "03/08/2022",
+    retentionStatus: "5-Year Retention Fee Submitted",
+    regulatoryRule: "Rule 63, Drugs & Cosmetics Rules, 1945",
+  },
+];
 
 function formatInr(val: number): string {
   const num = Number(val);
@@ -24,13 +92,57 @@ function formatInr(val: number): string {
   );
 }
 
-export default function PharmacyClient() {
+export default function PharmacyClient({
+  initialLicences,
+  initialPharmacists,
+  initialMedicines,
+  initialPriceMeta,
+}: {
+  initialLicences?: PharmacyLicenceItem[];
+  initialPharmacists?: PharmacyPharmacistItem[];
+  initialMedicines?: MedicinePriceItem[];
+  initialPriceMeta?: PharmacyPriceMeta;
+}) {
+  const [licences, setLicences] = useState<PharmacyLicenceItem[]>(
+    initialLicences ?? DEFAULT_LICENCES,
+  );
+  const [pharmacists, setPharmacists] = useState<PharmacyPharmacistItem[]>(
+    initialPharmacists ?? REGISTERED_PHARMACISTS,
+  );
+  const [medicines, setMedicines] = useState<MedicinePriceItem[]>(
+    initialMedicines ?? POPULAR_MEDICINE_PRICES,
+  );
+  const [priceMeta, setPriceMeta] = useState<PharmacyPriceMeta>(
+    initialPriceMeta ?? {
+      updatedOn: POPULAR_PRICE_LIST_META.updatedOn,
+      note: POPULAR_PRICE_LIST_META.note,
+    },
+  );
+
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Client-side fresh fetch so admin edits reflect immediately even on soft navigation
+  useEffect(() => {
+    let active = true;
+    fetch(`/api-backend/pharmacy?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (Array.isArray(data.licences)) setLicences(data.licences);
+        if (Array.isArray(data.pharmacists)) setPharmacists(data.pharmacists);
+        if (Array.isArray(data.medicines)) setMedicines(data.medicines);
+        if (data.priceMeta) setPriceMeta(data.priceMeta);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -85,14 +197,13 @@ export default function PharmacyClient() {
 
   const filteredMedicines = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return POPULAR_MEDICINE_PRICES;
-    return POPULAR_MEDICINE_PRICES.filter(
+    if (!q) return medicines;
+    return medicines.filter(
       (item) =>
-        item.manufacturer.toLowerCase().includes(q) ||
         item.brand.toLowerCase().includes(q) ||
-        item.generic.toLowerCase().includes(q)
+        item.generic.toLowerCase().includes(q),
     );
-  }, [searchQuery]);
+  }, [searchQuery, medicines]);
 
   const total = filteredMedicines.length;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -102,7 +213,7 @@ export default function PharmacyClient() {
 
   const showingText =
     total === 0
-      ? `Showing 0 of ${POPULAR_MEDICINE_PRICES.length} items`
+      ? `Showing 0 of ${medicines.length} items`
       : `Showing ${startIdx + 1}–${Math.min(startIdx + pageItems.length, total)} of ${total} items`;
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,7 +227,31 @@ export default function PharmacyClient() {
   };
 
   return (
-    <div className="pharmacy-theme-root">
+    <>
+      <section
+        className="relative overflow-hidden bg-[#0b1c43] text-white"
+        style={{ fontFamily: '"Plus Jakarta Sans", "Segoe UI", sans-serif' }}
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(232,82,34,0.22),transparent_34%),linear-gradient(135deg,rgba(40,74,145,0.95),rgba(11,28,67,1))]" />
+        <div className="relative mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
+          <div className="flex flex-col justify-center">
+            <p className="font-jakarta text-xs font-extrabold uppercase tracking-[0.22em] text-[#FFAB73]">
+              <T k="pharmacy_banner_eyebrow" d={"24×7 Hospital Pharmacy"} />
+            </p>
+            <h1 className="mt-3 max-w-3xl font-jakarta text-3xl font-black leading-tight tracking-normal sm:text-4xl lg:text-5xl">
+              <T k="pharmacy_banner_title" d={"Popular Medical Store Pharmacy"} />
+            </h1>
+            <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-white/78 sm:text-lg">
+              <T
+                k="pharmacy_banner_desc"
+                d={"24×7 licensed hospital pharmacy of Popular Medicare Ltd. across Varanasi and Mirzapur — view UPFSDA Form 20 & Form 21 licence details, registered pharmacists, and transparent PTR/PTC medicine prices."}
+              />
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="pharmacy-theme-root">
       {/* UPFSDA Public Disclosure Card */}
       <section
         className="disclosure-section"
@@ -143,7 +278,7 @@ export default function PharmacyClient() {
                 </svg>
               </span>
               <div className="disclosure-content">
-                <h1 className="disclosure-title" id="disclosure-heading"><T k="pharmacy_a95a20" d={"Public Disclosure of Popular Medical Store Pharmacy"} /></h1>
+                <h2 className="disclosure-title" id="disclosure-heading"><T k="pharmacy_a95a20" d={"Public Disclosure of Popular Medical Store Pharmacy"} /></h2>
                 <p className="disclosure-lead"><T k="pharmacy_3bbe77" d={"Licence and medicine price information of Popular Medical Store (A Unit of Popular Medicare Ltd.) across our Varanasi and Mirzapur hospital branches, published for public awareness."} /></p>
                 <p className="disclosure-order-pill">
                   <svg
@@ -239,162 +374,166 @@ export default function PharmacyClient() {
             <p className="section-desc"><T k="pharmacy_631a8e" d={"Statutory Form 20 and Form 21 drug licence details issued by Food Safety and Drug Administration, UP (District - Varanasi) under the Drugs and Cosmetics Act, 1940 & Rules, 1945."} /></p>
           </div>
 
-          <div className="upfsda-licence-card" id="homeLicenceCard">
-            <dl className="upfsda-premises-grid">
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Name of the pharmacy
-                </dt>
-                <dd className="upfsda-dl-value"><T k="pharmacy_6376b5" d={"M/s POPULAR MEDICAL STORES"} /></dd>
-              </div>
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Licensing authority
-                </dt>
-                <dd className="upfsda-dl-value"><T k="pharmacy_94522f" d={"Food Safety & Drug Administration, UP (District - Varanasi)"} /></dd>
-              </div>
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Address of the licensed premises
-                </dt>
-                <dd className="upfsda-dl-value"><T k="pharmacy_e5c2fd" d={"Bazardiha, Kakarmatta, Varanasi, Uttar Pradesh — 221004"} /></dd>
-              </div>
-            </dl>
-
-            <div className="upfsda-forms-grid">
-              <div className="upfsda-form-box">
-                <p className="upfsda-form-title">
-                  <span data-no-edit="true">Form 20</span>
-                  <span className="status-badge"><T k="pharmacy_86452f" d={"Valid till 23/07/2027"} /></span>
-                </p>
-                <dl className="upfsda-form-dl">
-                  <div className="span-2">
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      New Licence No.
+          <div style={{ display: "grid", gap: "1.5rem" }} data-no-edit="true">
+            {licences.map((lic, idx) => (
+              <div
+                className="upfsda-licence-card"
+                id={idx === 0 ? "homeLicenceCard" : undefined}
+                key={lic._id || `${lic.pharmacyName}-${idx}`}
+              >
+                <dl className="upfsda-premises-grid">
+                  <div>
+                    <dt className="upfsda-dl-label">Name of the pharmacy</dt>
+                    <dd className="upfsda-dl-value">{lic.pharmacyName}</dd>
+                  </div>
+                  <div>
+                    <dt className="upfsda-dl-label">Licensing authority</dt>
+                    <dd className="upfsda-dl-value">{lic.licensingAuthority}</dd>
+                  </div>
+                  <div>
+                    <dt className="upfsda-dl-label">
+                      Address of the licensed premises
                     </dt>
-                    <dd className="upfsda-dl-value">
-                      <button
-                        type="button"
-                        className="copy-id-btn"
-                        title="Click to copy Form 20 Licence No."
-                        onClick={(e) =>
-                          handleCopyId(
-                            e.currentTarget.textContent?.trim() ||
-                              "UP65200001503"
-                          )
-                        }
-                      >
-                        <span className="mono"><T k="pharmacy_ce7a8d" d={"UP65200001503"} /></span>
-                      </button>
+                    <dd className="upfsda-dl-value">{lic.licensedAddress}</dd>
+                  </div>
+                </dl>
+
+                <div className="upfsda-forms-grid">
+                  <div className="upfsda-form-box">
+                    <p className="upfsda-form-title">
+                      <span>{lic.form20Title || "Form 20"}</span>
+                      {lic.form20StatusBadge && (
+                        <span className="status-badge">
+                          {lic.form20StatusBadge}
+                        </span>
+                      )}
+                    </p>
+                    <dl className="upfsda-form-dl">
+                      <div className="span-2">
+                        <dt className="upfsda-dl-label">New Licence No.</dt>
+                        <dd className="upfsda-dl-value">
+                          <button
+                            type="button"
+                            className="copy-id-btn"
+                            title="Click to copy Form 20 Licence No."
+                            onClick={(e) =>
+                              handleCopyId(
+                                e.currentTarget.textContent?.trim() ||
+                                  lic.form20NewLicenceNo,
+                              )
+                            }
+                          >
+                            <span className="mono">{lic.form20NewLicenceNo}</span>
+                          </button>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Old Licence No.</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form20OldLicenceNo}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Certificate No.</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form20CertificateNo}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Licence Issue Date</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form20IssueDate}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Licence Validity</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form20ValidityDate}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div className="upfsda-form-box">
+                    <p className="upfsda-form-title">
+                      <span>{lic.form21Title || "Form 21"}</span>
+                      {lic.form21StatusBadge && (
+                        <span className="status-badge">
+                          {lic.form21StatusBadge}
+                        </span>
+                      )}
+                    </p>
+                    <dl className="upfsda-form-dl">
+                      <div className="span-2">
+                        <dt className="upfsda-dl-label">New Licence No.</dt>
+                        <dd className="upfsda-dl-value">
+                          <button
+                            type="button"
+                            className="copy-id-btn"
+                            title="Click to copy Form 21 Licence No."
+                            onClick={(e) =>
+                              handleCopyId(
+                                e.currentTarget.textContent?.trim() ||
+                                  lic.form21NewLicenceNo,
+                              )
+                            }
+                          >
+                            <span className="mono">{lic.form21NewLicenceNo}</span>
+                          </button>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Old Licence No.</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form21OldLicenceNo}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Certificate No.</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form21CertificateNo}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Licence Issue Date</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form21IssueDate}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="upfsda-dl-label">Licence Validity</dt>
+                        <dd className="upfsda-dl-value mono">
+                          {lic.form21ValidityDate}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+
+                <dl className="upfsda-extra-strip">
+                  <div>
+                    <dt className="upfsda-dl-label">Certificate No.</dt>
+                    <dd className="upfsda-dl-value mono">{lic.certificateNo}</dd>
+                  </div>
+                  <div>
+                    <dt className="upfsda-dl-label">
+                      Retention Certificate Date
+                    </dt>
+                    <dd className="upfsda-dl-value mono">
+                      {lic.retentionCertificateDate}
                     </dd>
                   </div>
                   <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Old Licence No.
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_8a1837" d={"VNS/46/20/2002"} /></dd>
+                    <dt className="upfsda-dl-label">Retention Status</dt>
+                    <dd className="upfsda-dl-value">{lic.retentionStatus}</dd>
                   </div>
                   <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Certificate No.
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_1c2f60" d={"AKVA333606L"} /></dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Licence Issue Date
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_c5627b" d={"24/07/2002"} /></dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Licence Validity
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_eb40df" d={"23/07/2027"} /></dd>
+                    <dt className="upfsda-dl-label">Regulatory Rule</dt>
+                    <dd className="upfsda-dl-value">{lic.regulatoryRule}</dd>
                   </div>
                 </dl>
               </div>
-
-              <div className="upfsda-form-box">
-                <p className="upfsda-form-title">
-                  <span data-no-edit="true">Form 21</span>
-                  <span className="status-badge"><T k="pharmacy_86452f_2" d={"Valid till 23/07/2027"} /></span>
-                </p>
-                <dl className="upfsda-form-dl">
-                  <div className="span-2">
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      New Licence No.
-                    </dt>
-                    <dd className="upfsda-dl-value">
-                      <button
-                        type="button"
-                        className="copy-id-btn"
-                        title="Click to copy Form 21 Licence No."
-                        onClick={(e) =>
-                          handleCopyId(
-                            e.currentTarget.textContent?.trim() ||
-                              "UP65210001503"
-                          )
-                        }
-                      >
-                        <span className="mono"><T k="pharmacy_0c2608" d={"UP65210001503"} /></span>
-                      </button>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Old Licence No.
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_d83c97" d={"VNS/46/21/2002"} /></dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Certificate No.
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_1c2f60_2" d={"AKVA333606L"} /></dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Licence Issue Date
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_c5627b_2" d={"24/07/2002"} /></dd>
-                  </div>
-                  <div>
-                    <dt className="upfsda-dl-label" data-no-edit="true">
-                      Licence Validity
-                    </dt>
-                    <dd className="upfsda-dl-value mono"><T k="pharmacy_eb40df_2" d={"23/07/2027"} /></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-
-            <dl className="upfsda-extra-strip">
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Certificate No.
-                </dt>
-                <dd className="upfsda-dl-value mono"><T k="pharmacy_1c2f60_3" d={"AKVA333606L"} /></dd>
-              </div>
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Retention Certificate Date
-                </dt>
-                <dd className="upfsda-dl-value mono"><T k="pharmacy_7103f4" d={"03/08/2022"} /></dd>
-              </div>
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Retention Status
-                </dt>
-                <dd className="upfsda-dl-value"><T k="pharmacy_08bbfa" d={"5-Year Retention Fee Submitted"} /></dd>
-              </div>
-              <div>
-                <dt className="upfsda-dl-label" data-no-edit="true">
-                  Regulatory Rule
-                </dt>
-                <dd className="upfsda-dl-value"><T k="pharmacy_3782be" d={"Rule 63, Drugs & Cosmetics Rules, 1945"} /></dd>
-              </div>
-            </dl>
+            ))}
           </div>
         </div>
       </section>
@@ -411,66 +550,39 @@ export default function PharmacyClient() {
             <p className="section-desc"><T k="pharmacy_6a389b" d={"Pharmacy team & UP State Pharmacy Council registered pharmacists at Popular Medical Store."} /></p>
           </div>
 
-          <ul className="fatima-pharmacists-grid">
-            <li className="fatima-pharmacist-card">
-              <div className="fatima-portrait-box">
-                <CImage k="pharmacy_bd8ac5"
-                  src="/images/pharmacy/medical_staffone_shivam.jpg"
-                  alt="Mr. Shivam Prajapati"
-                  width={480}
-                  height={600}
-                  sizes="144px"
-                />
-              </div>
-              <div>
-                <p className="fatima-pharmacist-name"><T k="pharmacy_463bd0" d={"Mr. Shivam Prajapati"} /></p>
-                <p className="fatima-pharmacist-qual"><T k="pharmacy_9e91b3" d={"B. Pharma"} /></p>
-                <p className="fatima-pharmacist-reg">
-                  <span data-no-edit="true">Registration No.: </span>
-                  <span><T k="pharmacy_66b26a" d={"REG/301126/0246987"} /></span>
-                </p>
-              </div>
-            </li>
-
-            <li className="fatima-pharmacist-card">
-              <div className="fatima-portrait-box">
-                <CImage k="pharmacy_e1e629"
-                  src="/images/pharmacy/medical_stafffour_manish.jpg"
-                  alt="Manish Kumar"
-                  width={480}
-                  height={617}
-                  sizes="144px"
-                />
-              </div>
-              <div>
-                <p className="fatima-pharmacist-name"><T k="pharmacy_76d7b4" d={"Manish Kumar"} /></p>
-                <p className="fatima-pharmacist-qual"><T k="pharmacy_53bf9e" d={"D. Pharma"} /></p>
-                <p className="fatima-pharmacist-reg">
-                  <span data-no-edit="true">Registration No.: </span>
-                  <span><T k="pharmacy_e82196" d={"Reg/080925/0172244"} /></span>
-                </p>
-              </div>
-            </li>
-
-            <li className="fatima-pharmacist-card">
-              <div className="fatima-portrait-box">
-                <CImage k="pharmacy_b6fa5e"
-                  src="/images/pharmacy/medical_stafftwo_ambuj_pal.png"
-                  alt="Mr. Ambuj Pal"
-                  width={480}
-                  height={600}
-                  sizes="144px"
-                />
-              </div>
-              <div>
-                <p className="fatima-pharmacist-name"><T k="pharmacy_fc248c" d={"Mr. Ambuj Pal"} /></p>
-                <p className="fatima-pharmacist-qual"><T k="pharmacy_9e91b3_2" d={"B. Pharma"} /></p>
-                <p className="fatima-pharmacist-reg">
-                  <span data-no-edit="true">Registration No.: </span>
-                  <span><T k="pharmacy_fb25db" d={"Reg/240725/0166720"} /></span>
-                </p>
-              </div>
-            </li>
+          <ul className="fatima-pharmacists-grid" data-no-edit="true">
+            {pharmacists.map((p, idx) => (
+              <li
+                className="fatima-pharmacist-card"
+                key={p._id || `${p.name}-${idx}`}
+              >
+                <div className="fatima-portrait-box">
+                  {p.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={getImageUrl(p.image)}
+                      alt={p.name}
+                      width={480}
+                      height={600}
+                    />
+                  ) : (
+                    <span>{p.name?.charAt(0) || "P"}</span>
+                  )}
+                </div>
+                <div>
+                  <p className="fatima-pharmacist-name">{p.name}</p>
+                  {p.qualification && (
+                    <p className="fatima-pharmacist-qual">{p.qualification}</p>
+                  )}
+                  {p.registrationNo && (
+                    <p className="fatima-pharmacist-reg">
+                      <span>Registration No.: </span>
+                      <span>{p.registrationNo}</span>
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -484,7 +596,7 @@ export default function PharmacyClient() {
         <div className="container">
           <div className="section-header" style={{ marginBottom: "1.25rem" }}>
             <h2 className="section-title" id="price-list-heading"><T k="pharmacy_94b1d6" d={"Medicine Price List"} /></h2>
-            <p className="section-desc"><T k="pharmacy_97f328" d={"Search by manufacturer, brand or generic drug name."} /></p>
+            <p className="section-desc"><T k="pharmacy_97f328" d={"Search by brand or generic drug name."} /></p>
           </div>
 
           <div
@@ -500,13 +612,13 @@ export default function PharmacyClient() {
             >
               <div className="price-search-wrap">
                 <label htmlFor="priceSearchInput" className="sr-only">
-                  Search by manufacturer, brand or generic drug name
+                  Search by brand or generic drug name
                 </label>
                 <input
                   type="text"
                   id="priceSearchInput"
                   className="price-search-input"
-                  placeholder="Search by manufacturer, brand or generic drug name..."
+                  placeholder="Search by brand or generic drug name..."
                   value={searchQuery}
                   onChange={handleSearchChange}
                 />
@@ -540,10 +652,10 @@ export default function PharmacyClient() {
             <div className="price-meta-bar" aria-live="polite">
               <span id="priceShowingCount">{showingText}</span>
               <span id="priceUpdatedOn">
-                Prices as on {POPULAR_PRICE_LIST_META.updatedOn}
+                Prices as on {priceMeta.updatedOn}
               </span>
             </div>
-            <p className="price-gst-line">{POPULAR_PRICE_LIST_META.note}</p>
+            <p className="price-gst-line">{priceMeta.note}</p>
 
             <div className="price-pagination">
               <button
@@ -582,9 +694,8 @@ export default function PharmacyClient() {
               <table className="price-table">
                 <thead>
                   <tr>
-                    <th>Manufacturer Name</th>
-                    <th>Brand Name</th>
                     <th>Generic Drug Name</th>
+                    <th>Brand Name</th>
                     <th className="num">PTR – Price to Retail (Hospital)</th>
                     <th className="num">PTC – Price to Consumer</th>
                   </tr>
@@ -592,17 +703,16 @@ export default function PharmacyClient() {
                 <tbody id="priceTableBody">
                   {pageItems.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="price-empty-row">
-                        No matching medicines found. Try another manufacturer,
-                        brand, or generic drug name.
+                      <td colSpan={4} className="price-empty-row">
+                        No matching medicines found. Try another brand or
+                        generic drug name.
                       </td>
                     </tr>
                   ) : (
-                    pageItems.map((item) => (
-                      <tr key={`${item.manufacturer}-${item.brand}`}>
-                        <td className="price-mfr">{item.manufacturer}</td>
-                        <td className="price-brand">{item.brand}</td>
+                    pageItems.map((item, idx) => (
+                      <tr key={`${startIdx + idx}-${item.brand}`}>
                         <td className="price-generic">{item.generic}</td>
+                        <td className="price-brand">{item.brand}</td>
                         <td className="price-num mono">
                           {formatInr(item.ptr)}
                         </td>
@@ -774,5 +884,6 @@ export default function PharmacyClient() {
         {toastMessage}
       </div>
     </div>
+    </>
   );
 }

@@ -27,6 +27,7 @@ import {
   Globe,
   Navigation,
   LayoutTemplate,
+  Pill,
 } from "lucide-react";
 import {
   FEATURE_BY_SIDEBAR_LABEL,
@@ -78,6 +79,15 @@ const sidebarItems = [
     icon: PhoneIncoming,
   },
   { label: "Departments", href: "/admin-dashboard/departments", icon: Users },
+  {
+    label: "Pharmacy",
+    icon: Pill,
+    subItems: [
+      { label: "Licence Details", href: "/admin-dashboard/pharmacy/licence-details" },
+      { label: "Registered Pharmacists", href: "/admin-dashboard/pharmacy/pharmacists" },
+      { label: "Price List", href: "/admin-dashboard/pharmacy/price-list" },
+    ],
+  },
   {
     label: "Manage Content",
     icon: MonitorPlay,
@@ -133,6 +143,7 @@ const GROUP_PATHS: Record<string, string[]> = {
     "/admin-dashboard/content-manage",
     "/admin-dashboard/popup",
   ],
+  "Pharmacy": ["/admin-dashboard/pharmacy"],
   "Media & Blog": ["/admin-dashboard/media-blog"],
 };
 
